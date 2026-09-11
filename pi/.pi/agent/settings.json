@@ -1,0 +1,6 @@
+{
+  "lastChangelogVersion": "0.85.1",
+  "defaultProvider": "mistral",
+  "defaultModel": "zai-glm-5-2",
+  "defaultThinkingLevel": "medium"
+}

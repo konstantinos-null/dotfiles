@@ -1,0 +1,6 @@
+{
+	"joplin": {
+		"transport": "streamable-http",
+		"url": "http://localhost:41184/mcp?token=CHANGE_ME_TO_YOUR_JOPLIN_TOKEN"
+	}
+}
