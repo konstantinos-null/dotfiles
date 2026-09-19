@@ -38,3 +38,7 @@ fi
 mkvenv() {
     python3 -m venv ~/.venv/"$1"
 }
+
+# Debug env vars for terraform/packer
+alias tfdebug='export TF_LOG="DEBUG" && export TF_LOG_PATH="/tmp/tf.log"'
+alias packerdebug='export PACKER_LOG="DEBUG" && export PACKER_LOG_PATH="/tmp/packer.log"'
