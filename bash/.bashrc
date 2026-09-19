@@ -72,11 +72,25 @@ if ! shopt -oq posix; then
 fi
 
 
-export FZF_DEFAULT_OPTS="--preview 'batcat --color=always {}'"
-export FZF_CTRL_T_COMMAND='fdfind . --hidden --exclude ".git"'
+# fzf: resolve distro-specific binary names (bat/batcat, fd/fdfind).
+# type -P (not command -v): PATH search only, ignores the fd/bat aliases from .bash_aliases
+BAT="$(type -P bat || type -P batcat)"
+FD="$(type -P fd || type -P fdfind)"
+[ -n "$BAT" ] && export FZF_DEFAULT_OPTS="--preview '$BAT --color=always {}'"
+[ -n "$FD" ] && export FZF_CTRL_T_COMMAND="$FD . --hidden --exclude .git"
+unset BAT FD
 
-export EDITOR=/usr/local/bin/nvim
-export SUDO_EDITOR="/usr/local/bin/nvim --clean -S ~/.config/nvim/minimal.vim"
+# Editor: helix default, nvim fallback, vi last resort
+if type -P hx >/dev/null 2>&1; then
+    EDITOR_BIN=hx
+elif type -P nvim >/dev/null 2>&1; then
+    EDITOR_BIN=nvim
+else
+    EDITOR_BIN=vi
+fi
+export EDITOR="$EDITOR_BIN"
+export SUDO_EDITOR="$EDITOR_BIN"
+unset EDITOR_BIN
 
 PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 
