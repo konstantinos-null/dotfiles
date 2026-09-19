@@ -20,6 +20,8 @@ export default function (pi: ExtensionAPI) {
 		{ pattern: "node_modules/", blockRead: false }, // protect writes only
 		{ pattern: "secrets/" },
 		{ pattern: ".secrets/" },
+		{ pattern: ".bash_secrets" }, // shell secrets file (sourced by .bashrc)
+		{ pattern: "auth.json" }, // pi's own auth tokens (~/.pi/agent/auth.json)
 	];
 
 	// Filename patterns for secret-like files. Matched against the full path
