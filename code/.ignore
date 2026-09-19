@@ -1,0 +1,3 @@
+# Cross-tool ignore (fd + rg). Honored even outside git repos.
+# Caches / regenerable artifacts we never want to search or jump to.
+__pycache__

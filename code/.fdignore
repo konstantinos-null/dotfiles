@@ -1,0 +1,4 @@
+# fd-only ignore (read by fd, NOT by rg).
+# Dep dirs we want hidden from the fzf project switcher (which uses fd) but
+# still searchable by rg for reading package docs etc.
+node_modules
