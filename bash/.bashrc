@@ -36,25 +36,15 @@ case "$TERM" in
     xterm-color|*-256color) color_prompt=yes;;
 esac
 
-#force_color_prompt=yes
-
-#if [ -n "$force_color_prompt" ]; then
-#    if [ -x /usr/bin/tput ] && tput setaf 1 >&/dev/null; then
-#	color_prompt=yes
-#    else
-#	color_prompt=
-#    fi
-#fi
-
-# source ~/.gitbash
-source ~/.bashcolors.sh
-
-#if [ "$color_prompt" = yes ]; then
-#    PS1="${debian_chroot:+($debian_chroot)}\[$COLOR_GREEN\]\u@\h\[$COLOR_WHITE\]:\[$COLOR_PURPLE\]\w\[$COLOR_RESET\]\$(git_branch)$ \t \[$COLOR_RESET\]\n-->\[$COLOR_RESET\] "
-#else
-#    PS1="${debian_chroot:+($debian_chroot)}\u@\h:\w\$(git_branch)$ \t \n-->\[$COLOR_RESET\] "
-#fi
-#unset color_prompt force_color_prompt
+# ANSI color palette (used by the fallback PS1 below)
+COLOR_RED="\033[0;31m"
+COLOR_YELLOW="\033[0;33m"
+COLOR_GREEN="\033[0;32m"
+COLOR_OCHRE="\033[38;5;95m"
+COLOR_BLUE="\033[0;34m"
+COLOR_WHITE="\033[38;5;15m"
+COLOR_PURPLE="\033[38;5;163m"
+COLOR_RESET="\033[0m"
 
 # If this is an xterm set the title to user@host:dir
 case "$TERM" in
@@ -101,7 +91,30 @@ bind 'TAB:menu-complete'
 bind "set show-all-if-ambiguous on"
 bind "set menu-complete-display-prefix on"
 
-STARSHIP_CONFIG=~/.config/starship.toml
-# eval "$(starship init bash)"
-eval "$(oh-my-posh init --config ~/.poshthemes/negligible.omp.json bash)"
+# Prompt: oh-my-posh when available, plain colored fallback otherwise.
+# The fallback keeps a usable prompt on servers / bare shells without oh-my-posh.
+# __git_prompt_branch shows the current branch (or short SHA when detached) in the
+# fallback prompt; oh-my-posh shows it natively in its theme, so this is only needed
+# when the fallback PS1 is active.
+__git_prompt_branch() {
+    local ref
+    ref=$(git symbolic-ref --short HEAD 2>/dev/null) \
+        && { echo " ($ref)"; return; }
+    ref=$(git rev-parse --short HEAD 2>/dev/null) \
+        && echo " ($ref)"   # detached HEAD: short SHA
+}
+
+if command -v oh-my-posh >/dev/null 2>&1; then
+    eval "$(oh-my-posh init --config ~/.config/ohmyposh/.kkn.omp.json bash)"
+elif [ "$color_prompt" = yes ]; then
+    PS1="\[$COLOR_GREEN\]\u@\h\[$COLOR_WHITE\]:\[$COLOR_PURPLE\]\w\[$COLOR_RESET\]\$(__git_prompt_branch)\$ "
+else
+    PS1="\u@\h:\w\$(__git_prompt_branch)\$ "
+fi
+unset color_prompt
+
+eval "$(direnv hook bash)"
 source ~/.bashutils.sh
+
+# secrets, per-machine, not committed
+[ -f "$HOME/.bash_secrets" ] && . "$HOME/.bash_secrets"
