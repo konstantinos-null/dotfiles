@@ -221,6 +221,8 @@ button:hover {
 #language {
     background: #00b093;
     color: #740864;
+    /* sway/language collapses to zero width when the bar overflows (waybar#952) */
+    min-width: 30px;
 }
 
 #keyboard-state {

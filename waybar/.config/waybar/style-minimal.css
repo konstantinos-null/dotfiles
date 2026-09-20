@@ -169,3 +169,9 @@ tooltip label {
     margin-left: 6px;
     padding-left: 10px;
 }
+
+/* sway/language collapses to zero width when the bar overflows (waybar#952);
+   min-width keeps it visible — the center window title absorbs the squeeze. */
+#language {
+    min-width: 30px;
+}
