@@ -5,26 +5,41 @@
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
-    "modules-left": ["sway/workspaces", "sway/mode", "sway/scratchpad", "custom/media"],
+    "modules-left": ["sway/workspaces", "sway/workspaces#active", "sway/mode", "sway/scratchpad", "custom/media"],
     "modules-center": ["sway/window"],
     "modules-right": ["mpd", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "temperature", "backlight", "battery", "battery#bat2", "keyboard-state", "sway/language", "clock", "tray"],
     // Modules configuration
-    // "sway/workspaces": {
-    //     "disable-scroll": true,
-    //     "all-outputs": true,
-    //     "warp-on-scroll": false,
-    //     "format": "{name}: {icon}",
-    //     "format-icons": {
-    //         "1": "",
-    //         "2": "",
-    //         "3": "",
-    //         "4": "",
-    //         "5": "",
-    //         "urgent": "",
-    //         "focused": "",
-    //         "default": ""
-    //     }
-    // },
+    "sway/workspaces": {
+        // icon-only buttons for all workspaces; tooltip = workspace name
+        "format": "{icon}",
+        "format-icons": {
+            "1: Terminals ": "",
+            "2: Firefox ": "",
+            "3: Chromium ": "",
+            "4: Notes ": "",
+            "5: Code ": "",
+            "6: Email ": "",
+            "1": "",
+            "2": "",
+            "3": "",
+            "4": "",
+            "5": "",
+            "6": "",
+            "7: Chromium": "",
+            "10: Recording": "●",
+            "urgent": "!",
+            "default": "•"
+        }
+    },
+    "sway/workspaces#active": {
+        // focused workspace only, shown with its full name
+        "current-only": true,
+        "format": "{value}"
+    },
+    "sway/window": {
+        // focused window title, capped for long titles (browsers etc.)
+        "max-length": 30
+    },
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
