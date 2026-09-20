@@ -146,3 +146,16 @@ tooltip {
 tooltip label {
     color: #d8dee9;
 }
+
+/* Category separators — divider on the first module of each group:
+   media | network | system | power | input | time */
+#network,
+#cpu,
+#backlight,
+#keyboard-state,
+#clock,
+#battery {
+    border-left: 1px solid rgba(139, 147, 165, 0.45);
+    margin-left: 6px;
+    padding-left: 10px;
+}
