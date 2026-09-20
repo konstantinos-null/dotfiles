@@ -1,78 +1,14 @@
-/* Minimal modern — dark bar, one accent, no colored module blocks */
+/* Plain flat — solid background, default widget look, no pills/separators.
+   Closest to waybar's bare defaults. */
 
 * {
-    font-family: "Cascadia Code NF", "FontAwesome", sans-serif;
+    font-family: "Cascadia Code NF", sans-serif;
     font-size: 14px;
-    min-height: 0;
 }
 
 window#waybar {
-    background-color: rgba(20, 24, 30, 0.85);
+    background-color: #1a1a1a;
     color: #d8dee9;
-    border-bottom: 1px solid rgba(80, 90, 110, 0.4);
-}
-
-window#waybar.hidden {
-    opacity: 0.2;
-}
-
-button {
-    border: none;
-    border-radius: 0;
-}
-
-button:hover {
-    background: inherit;
-}
-
-#workspaces button {
-    padding: 0 8px;
-    background-color: transparent;
-    color: #8b93a5;
-}
-
-#workspaces button:hover {
-    background: rgba(255, 255, 255, 0.08);
-    color: #d8dee9;
-}
-
-#workspaces button.focused {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    border-radius: 4px;
-    margin: 4px 2px;
-    padding: 0 8px;
-}
-
-/* Focused workspace name badge (sway/workspaces#active) */
-#workspaces.active button {
-    background-color: #4c7ec0;
-    color: #ffffff;
-    border-radius: 4px;
-    margin: 4px 0 4px 8px;
-    padding: 0 10px;
-    font-weight: bold;
-}
-
-#workspaces button.urgent {
-    background-color: #bf4d4d;
-    color: #ffffff;
-    border-radius: 4px;
-    margin: 4px 2px;
-    padding: 0 8px;
-}
-
-#mode {
-    background-color: #4c7ec0;
-    color: #ffffff;
-    padding: 0 10px;
-    margin: 4px 0;
-    border-radius: 4px;
-}
-
-#window {
-    color: #aeb6c4;
-    font-style: italic;
 }
 
 /* Battery icons (f240-f244, plug) exist only in FontAwesome, not Cascadia NF */
@@ -80,92 +16,8 @@ button:hover {
     font-family: "FontAwesome", sans-serif;
 }
 
-#clock,
-#battery,
-#cpu,
-#memory,
-#disk,
-#temperature,
-#backlight,
-#network,
-#pulseaudio,
-#wireplumber,
-#custom-media,
-#tray,
-#mode,
-#idle_inhibitor,
-#scratchpad,
-#mpd,
-#keyboard-state,
-#language {
-    padding: 0 10px;
-    color: inherit;
-    background-color: transparent;
-}
-
-#idle_inhibitor.activated {
-    color: #f0c674;
-}
-
-#battery.critical:not(.charging) {
-    color: #bf4d4d;
-}
-
-#battery.charging, #battery.plugged {
-    color: #7fb57c;
-}
-
-#network.disconnected {
-    color: #bf4d4d;
-}
-
-#pulseaudio.muted {
-    color: #8b93a5;
-}
-
-#temperature.critical {
-    color: #bf4d4d;
-}
-
-#tray {
-    padding: 0 8px;
-}
-
-#tray > .passive {
-    -gtk-icon-effect: dim;
-}
-
-#tray > .needs-attention {
-    -gtk-icon-effect: highlight;
-    color: #bf4d4d;
-}
-
-#scratchpad {
-    color: #8b93a5;
-}
-
-#scratchpad.empty {
-    color: transparent;
-}
-
-tooltip {
-    background-color: rgba(20, 24, 30, 0.95);
-    border: 1px solid rgba(80, 90, 110, 0.4);
-}
-
-tooltip label {
-    color: #d8dee9;
-}
-
-/* Category separators — divider on the first module of each group:
-   media | network | system | power | input | time */
-#network,
-#cpu,
-#backlight,
-#keyboard-state,
-#clock,
-#battery {
-    border-left: 1px solid rgba(139, 147, 165, 0.45);
-    margin-left: 6px;
-    padding-left: 10px;
+/* focused workspace: subtle highlight so the active one is findable */
+#workspaces button.focused {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
 }

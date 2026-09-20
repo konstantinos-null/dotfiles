@@ -215,8 +215,12 @@ for_window [class="kitty"] resize set width 65 ppt
 # Start kitty on launch and move to Scratchpad
 #for window [instance="__scratchpad"] move scratchpad
 exec --no-startup-id kitty -name __scratchpad
-exec_always --no-startup-id setxkbmap -option "ctrl:nocaps"
-exec --no-startup-id setxkbmap -layout us,gr -option 'grp:alt_shift_toggle'
+# Keyboard layout + caps-as-ctrl: native sway input config
+# (replaces the X11 setxkbmap exec lines, which silently do nothing on sway)
+input type:keyboard {
+    xkb_layout us,gr
+    xkb_options grp:alt_shift_toggle,ctrl:nocaps
+}
 
 exec --no-startup-id ~/.screenlayout/desktop.sh
 

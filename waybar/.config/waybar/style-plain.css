@@ -1,0 +1,23 @@
+/* Plain flat — solid background, default widget look, no pills/separators.
+   Closest to waybar's bare defaults. */
+
+* {
+    font-family: "Cascadia Code NF", sans-serif;
+    font-size: 14px;
+}
+
+window#waybar {
+    background-color: #1a1a1a;
+    color: #d8dee9;
+}
+
+/* Battery icons (f240-f244, plug) exist only in FontAwesome, not Cascadia NF */
+#battery {
+    font-family: "FontAwesome", sans-serif;
+}
+
+/* focused workspace: subtle highlight so the active one is findable */
+#workspaces button.focused {
+    background-color: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
