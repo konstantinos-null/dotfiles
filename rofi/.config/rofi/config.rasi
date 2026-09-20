@@ -1,6 +1,6 @@
 configuration {
     modi: "swaywin:~/.config/rofi/sway-window.sh,drun,run,ssh";
-    combi-modi: "swaywin,drun,run,ssh";
+    combi-modi: "window,drun,run,ssh";
     show-icons: true;
     icon-theme: "Adwaita";
     terminal: "kitty";
