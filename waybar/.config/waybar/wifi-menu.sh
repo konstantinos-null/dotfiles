@@ -1,11 +1,11 @@
 #!/bin/sh
-# WiFi dropdown for the waybar network module (on-click).
+# WiFi dropdown for the waybar network module (right-click).
 # Lists scanned networks (strongest first, deduped); connects on
 # selection. Saved/open networks connect directly; unknown secured
-# networks prompt for a password. Right-click the module for the
+# networks prompt for a password. Middle-click the module for the
 # full nm-connection-editor GUI.
 
-ROFI="rofi -dmenu -i -theme Paper"
+ROFI="rofi -dmenu -i"
 # drop down from the top bar, hugging the right edge
 POS='window { location: north east; anchor: north east; x-offset: -12px; y-offset: 38px; width: 400px; height: 150px; }'
 

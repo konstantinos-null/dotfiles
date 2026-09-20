@@ -1,0 +1,60 @@
+/* Plain flat — matches the waybar plain style (style-plain.css):
+   solid #1a1a1a background, #d8dee9 text, subtle white highlight. */
+
+* {
+    bg: #1a1a1a;
+    fg: #d8dee9;
+    sel-bg: rgba(255,255,255,12%);
+    sel-fg: #ffffff;
+
+    background-color: @bg;
+    text-color: @fg;
+    font: "Cascadia Code NF 14";
+}
+
+window {
+    width: 640px;
+    border: 0;
+}
+
+mainbox {
+    padding: 14px;
+    spacing: 10px;
+    children: [ inputbar, listview ];
+}
+
+inputbar {
+    padding: 8px 12px;
+    spacing: 8px;
+    background-color: rgba(255,255,255,6%);
+    children: [ prompt, entry ];
+}
+
+prompt {
+    text-color: #ffffff;
+}
+
+entry {
+    placeholder: "Search...";
+}
+
+listview {
+    lines: 10;
+    fixed-height: false;
+    scrollbar: false;
+    spacing: 2px;
+}
+
+element {
+    padding: 5px 10px;
+    spacing: 10px;
+}
+
+element selected {
+    background-color: @sel-bg;
+    text-color: @sel-fg;
+}
+
+element-icon {
+    size: 22px;
+}

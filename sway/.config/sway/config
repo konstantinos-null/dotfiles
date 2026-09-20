@@ -30,8 +30,7 @@ bindsym Mod4+Shift+q kill
 # start rofi (a program launcher)
 #set $menu dmenu_path | dmenu | xargs swaymsg exec --
 #bindsym Mod4+d exec --no-startup-id "rofi -combi-modi window,drun,ssh, -theme Paper -show combi -icon-theme 'Yaru' -show-icons"
-set $rofi_cmd rofi -terminal '$term'
-set $menu $rofi_cmd -show combi -combi-modi window#drun#run#ssh#windowcd -modes combi -theme Paper
+set $menu rofi -show combi
 
 # set $menu rofi -show run
 bindsym $mod+d exec $menu
