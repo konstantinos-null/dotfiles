@@ -151,8 +151,8 @@
         "format-linked": "{ifname} (No IP) ",
         "format-disconnected": "Disconnected ⚠",
         "format-alt": "{ifname}: {ipaddr}/{cidr}",
-        "on-click": "$HOME/.config/waybar/wifi-menu.sh", // dropdown: scan list, connect
-        "on-click-right": "nm-connection-editor" // full connection options GUI
+        "on-click-right": "$HOME/.config/waybar/wifi-menu.sh", // dropdown: scan list, connect
+        "on-click-middle": "nm-connection-editor" // full connection options GUI
     },
     "pulseaudio": {
         // "scroll-step": 1, // %, can be a float
