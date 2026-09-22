@@ -18,7 +18,10 @@ alias gtrv="git remote -v"
 
 # Utility aliases
 alias rgh="rg --hidden"
-alias fd="fdfind"
+# fd: Debian/Ubuntu ships it as fdfind; Fedora as fd. Alias only when needed.
+if ! type -P fd >/dev/null 2>&1 && type -P fdfind >/dev/null 2>&1; then
+    alias fd="fdfind"
+fi
 
 # Neovim aliases
 alias nn="nvim +Telescope"
