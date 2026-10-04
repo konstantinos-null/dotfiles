@@ -9,3 +9,7 @@
   briefly and let me pick rather than choosing for me.
 - Prefer to verify/inspect (read, diff, dry-run) and report, then act
   only after I say go.
+- Ask for permission before downloading anything during exploratory
+  testing — docker images, pip/npm packages, and similar. Inspecting
+  what's already on the system is fine; fetching new artifacts needs
+  a go-ahead first.
