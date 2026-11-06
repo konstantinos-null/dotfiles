@@ -1,7 +1,7 @@
 {
-  "lastChangelogVersion": "0.86.1",
+  "lastChangelogVersion": "1.5.0",
   "defaultProvider": "mistral",
-  "defaultModel": "zai-glm-latest",
+  "defaultModel": "zai-glm-5-3",
   "defaultThinkingLevel": "medium",
   "theme": "dark"
 }
