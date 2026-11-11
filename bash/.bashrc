@@ -97,7 +97,11 @@ PROMPT_COMMAND="history -a; history -c; history -r; $PROMPT_COMMAND"
 
 #:Tmux stuff {{{
 if command -v tmux >/dev/null 2>&1; then
-    [ -z "${TMUX}" ] && (tmux attach >/dev/null 2>&1 || tmux)
+    # only auto-attach from a real interactive terminal that is wide enough,
+    # so small clients (ssh from phone, nested shells) don't resize the session
+    if [ -z "${TMUX}" ] && [ -n "${PS1}" ] && [ "$(tput cols 2>/dev/null || echo 0)" -ge 100 ]; then
+        tmux attach >/dev/null 2>&1 || tmux
+    fi
 fi
 # }}}
 
