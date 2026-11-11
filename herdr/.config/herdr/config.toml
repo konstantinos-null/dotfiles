@@ -5,3 +5,13 @@ onboarding = false
 # don't get hard-wrapped at a different width when a client attaches
 headless_cols = 104
 headless_rows = 37
+
+[ui]
+status_indicators = "symbols"
+
+[ui.toast]
+delivery = "herdr"
+
+[theme]
+name = "dracula"
+auto_switch = false
