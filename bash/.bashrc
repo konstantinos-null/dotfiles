@@ -132,3 +132,6 @@ source ~/.bashutils.sh
 
 # secrets, per-machine, not committed
 [ -f "$HOME/.bash_secrets" ] && . "$HOME/.bash_secrets"
+
+# mise (dev tool version manager)
+eval "$($HOME/.local/bin/mise activate bash)"
