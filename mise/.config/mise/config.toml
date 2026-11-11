@@ -1,2 +1,6 @@
 [tools]
 herdr = "latest"
+[tools."forgejo:gitea/cli"]
+version = "1.2.0"
+api_url = "https://gitea.com/api/v1"
+bin = "gt"
