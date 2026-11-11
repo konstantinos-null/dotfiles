@@ -8,8 +8,8 @@
 [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
 # autojump
-[ -f /usr/share/autojump/autojump.sh ] && \
-    source /usr/share/autojump/autojump.sh
+[ -f /usr/share/autojump/autojump.bash ] && \
+    source /usr/share/autojump/autojump.bash
 
 # per-tool completion scripts (helm, kubectl, hugo, minikube, ...)
 for i in ~/.completions/*_comp.sh ~/.completions/.*_comp.sh; do
