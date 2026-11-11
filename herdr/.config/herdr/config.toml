@@ -1,0 +1,7 @@
+onboarding = false
+
+[server]
+# match the real terminal size (tmux window) so headless-laid-out panes
+# don't get hard-wrapped at a different width when a client attaches
+headless_cols = 104
+headless_rows = 37
