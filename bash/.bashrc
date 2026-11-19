@@ -101,7 +101,7 @@ if command -v tmux >/dev/null 2>&1; then
     # so small clients (ssh from phone, nested shells) don't resize the session
     if [ -z "${TMUX}" ] && [ -n "${PS1}" ] && [ "$(tput cols 2>/dev/null || echo 0)" -ge 100 ] \
        && [ "$(ps -o comm= -p $PPID 2>/dev/null)" != "herdr" ]; then
-        tmux attach >/dev/null 2>&1 || tmux
+        tmux attach >/dev/null 2>&1 || tmux new -A -s main
     fi
 fi
 # }}}
