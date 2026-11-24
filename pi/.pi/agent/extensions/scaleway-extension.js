@@ -19,52 +19,40 @@ const pi_ai_1 = require("@earendil-works/pi-ai");
 // =============================================================================
 const SCALEWAY_AI_URL = "https://api.scaleway.ai";
 exports.MODELS = [
-    // GLM-5.2 model (dedicated deployment via UUID)
+    // GLM-5.3 - Z.ai, best open-weight coding/long-horizon model at its
+    // Aug 2026 release. Serverless, text-only, 262k context.
+    // Max output 24k per Scaleway catalog.
     {
-        id: "glm-5.2",
-        name: "GLM-5.2",
-        baseUrl: "https://api.scaleway.ai/5dab60e9-eece-43f8-935f-47da8aad89cf/v1", // Your UUID
+        id: "glm-5.3",
+        name: "GLM-5.3",
+        baseUrl: "https://api.scaleway.ai/v1", // Serverless endpoint
         reasoning: true,
         input: ["text"],
-        cost: { input: 0.5, output: 1.5, cacheRead: 0.05, cacheWrite: 0.15 },
-        contextWindow: 131072,
-        maxTokens: 16384,
-    },
-    // Qwen3.5-397B-A17B - frontier reasoning model, best for agentic coding.
-    // 17B active params (MoE), Text/Code/Vision, function + parallel tool-calling.
-    // NOTE: max output is 16k on this model (the smaller 3.6 can do 32k).
-    // Pricing not published on the catalog page - update from your Scaleway console.
-    {
-        id: "qwen/qwen3.5-397b-a17b:int4",
-        name: "Qwen3.5-397B-A17B",
-        baseUrl: "https://api.scaleway.ai/v1", // Serverless endpoint
-        reasoning: true,
-        input: ["text", "image"],
-        cost: { input: 0.6, output: 3.6, cacheRead: 0, cacheWrite: 0 }, // EUR/M tokens
-        contextWindow: 250000,
-        maxTokens: 16000,
-        // Scaleway supports reasoning_effort: none/low/medium/high. Map pi's
-        // thinking levels to those; null hides unsupported levels (xhigh/max).
+        cost: { input: 1.8, output: 5.5, cacheRead: 0, cacheWrite: 0 }, // EUR/M tokens
+        contextWindow: 262144,
+        maxTokens: 24576,
         thinkingLevelMap: { off: "none", minimal: null, low: "low", medium: "medium", high: "high", xhigh: null, max: null },
         compat: {
-            supportsDeveloperRole: false, // Scaleway Qwen rejects "developer" role; use "system"
-            supportsReasoningEffort: true, // send reasoning_effort (Scaleway's supported field)
-            maxTokensField: "max_tokens", // not max_completion_tokens
+            supportsDeveloperRole: false,
+            supportsReasoningEffort: true,
+            maxTokensField: "max_tokens",
         },
     },
-    // Qwen3.6-35B-A3B - small/fast fallback, optimized for agentic tasks.
-    // 3B active params (MoE), Text/Code/Vision, 32k output. Cheaper and faster
-    // than the 397B but weaker on multi-step coding.
+    // DeepSeek-V4.1-Flash-1017 - minor update to V4.1-Flash, improved
+    // reasoning/coding/agentic. Serverless, text + vision, 262k context
+    // (1M in preview). Output capped at 32k by Scaleway; reasoning_effort up to "max".
     {
-        id: "qwen/qwen3.6-35b-a3b:bf16",
-        name: "Qwen3.6-35B-A3B",
+        id: "deepseek-v4.1-flash-1017",
+        name: "DeepSeek V4.1 Flash",
         baseUrl: "https://api.scaleway.ai/v1", // Serverless endpoint
         reasoning: true,
         input: ["text", "image"],
-        cost: { input: 0.25, output: 1.5, cacheRead: 0, cacheWrite: 0 }, // EUR/M tokens
-        contextWindow: 256000,
-        maxTokens: 32000,
-        thinkingLevelMap: { off: "none", minimal: null, low: "low", medium: "medium", high: "high", xhigh: null, max: null },
+        cost: { input: 0.6, output: 1.8, cacheRead: 0.12, cacheWrite: 0 }, // EUR/M tokens
+        contextWindow: 262144,
+        maxTokens: 32768, // Scaleway caps this model's output at 32k regardless of field name
+        // DeepSeek-side allowed efforts: low/high/xhigh/max or int 1-100.
+        // no off/minimal/medium -> hide or remap them.
+        thinkingLevelMap: { off: null, minimal: null, low: "low", medium: "high", high: "high", xhigh: "xhigh", max: "max" },
         compat: {
             supportsDeveloperRole: false,
             supportsReasoningEffort: true,
