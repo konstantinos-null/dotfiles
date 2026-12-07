@@ -10,8 +10,8 @@
     "modules-right": ["mpd", "idle_inhibitor", "pulseaudio", "network", "cpu", "memory", "temperature", "backlight", "battery", "battery#bat2", "keyboard-state", "sway/language", "clock", "tray"],
     // Modules configuration
     "sway/workspaces": {
-        // icon-only buttons for all workspaces; tooltip = workspace name
-        "format": "{icon}",
+        // number + icon, only for workspaces with windows
+        "format": "{name} {icon}",
         "format-icons": {
             "1: Terminals ": "",
             "2: Firefox ": "",
