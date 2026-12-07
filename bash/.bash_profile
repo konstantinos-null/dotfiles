@@ -36,3 +36,7 @@ export PATH="/home/knalpa/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 
 if [ -e /home/knalpa/.nix-profile/etc/profile.d/nix.sh ]; then . /home/knalpa/.nix-profile/etc/profile.d/nix.sh; fi # added by Nix installer
+
+# mise (dev tool version manager) — make mise-managed tools (e.g. herdr) findable
+# in non-interactive/login contexts. Does not auto-start anything.
+export PATH="$HOME/.local/share/mise/shims:$PATH"
