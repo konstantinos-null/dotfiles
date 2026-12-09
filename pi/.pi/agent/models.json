@@ -17,6 +17,20 @@
           },
           "contextWindow": 1000000,
           "maxTokens": 131072
+        },
+        {
+          "id": "deepseek-v4-1-flash-1017",
+          "name": "DeepSeek 4.1 Flash",
+          "reasoning": false,
+          "input": ["text", "image"],
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.007,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 65536
         }
       ]
     }
