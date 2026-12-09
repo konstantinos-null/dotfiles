@@ -12,11 +12,14 @@
  *   load    — load a stored vibe session (session_id from list)
  *   close   — close a vibe session
  *
- * Permissions: fresh sessions use vibe's default mode ("accept-edits");
- * `auto_approve: true` switches the session to vibe's "auto-approve" mode.
- * Without auto_approve, vibe's permission requests are routed to pi's UI
- * (Allow once / Allow for this session / Always allow / Deny); when no UI is
- * available they are denied (counted in the result).
+ * Permissions: fresh ACP sessions default to vibe's "smart-approve" mode
+ * (safe tool calls run unasked, risky ones still prompt). The `mode` param
+ * ("ask" | "accept-edits" | "smart-approve" | "auto-approve") overrides it;
+ * `auto_approve: true` is sugar for mode "auto-approve". Continued or loaded
+ * sessions keep their existing mode unless `mode` is passed explicitly.
+ * Permission requests are routed to pi's UI (Allow once / Allow for this
+ * session / Always allow / Deny); when no UI is available they are denied
+ * (counted in the result).
  */
 
 import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
@@ -54,10 +57,16 @@ const VIBE_PARAMS = Type.Object({
 			description: "With action=prompt: force a new vibe session instead of reusing the last one.",
 		}),
 	),
+	mode: Type.Optional(
+		StringEnum(["ask", "accept-edits", "smart-approve", "auto-approve"] as const, {
+			description:
+				"Approval policy for the vibe session: 'ask' (confirm every tool call), 'accept-edits' (vibe's classic default), 'smart-approve' (safe calls run unasked, risky ones prompt — default for fresh sessions), 'auto-approve' (run everything unasked). Resumed sessions keep their mode unless this is passed.",
+		}),
+	),
 	auto_approve: Type.Optional(
 		Type.Boolean({
 			description:
-				"Switch the vibe session to its 'auto-approve' mode: vibe runs all tools without asking. Otherwise permission requests are routed to the user (and denied when headless).",
+				"Sugar for mode: 'auto-approve' — vibe runs all tools without asking (ignored when mode is also passed). Otherwise permission requests are routed to the user (and denied when headless).",
 		}),
 	),
 	timeout_s: Type.Optional(
@@ -241,13 +250,13 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 		return sessionId as string;
 	}
 
-	async function applyAutoApprove(ac: AcpClient, sessionId: string): Promise<void> {
+	async function applyMode(ac: AcpClient, sessionId: string, modeId: string): Promise<void> {
 		const response = await ac.request("session/set_mode", {
 			sessionId,
-			modeId: "auto-approve",
+			modeId,
 		});
 		if (response.error) {
-			throw new Error(`session/set_mode(auto-approve) failed: ${response.error.message}`);
+			throw new Error(`session/set_mode(${modeId}) failed: ${response.error.message}`);
 		}
 	}
 
@@ -255,13 +264,13 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 		name: "vibe",
 		label: "Vibe (ACP)",
 		description:
-			"Interact with Mistral Vibe (vibe-acp) as an external agent. Actions: prompt (send a task; vibe uses its own models and tools), list (vibe's stored sessions), load (resume a stored vibe session), close. Sessions persist in vibe; pass session_id back to continue a conversation or run with new_session.",
+			"Interact with Mistral Vibe (vibe-acp) as an external agent. Actions: prompt (send a task; vibe uses its own models and tools), list (vibe's stored sessions), load (resume a stored vibe session), close. Sessions persist in vibe; pass session_id back to continue a conversation or run with new_session. Fresh ACP sessions default to smart-approve (safe tool calls run without asking; risky ones still prompt) — pass mode to override, e.g. mode: 'ask'.",
 		promptSnippet:
-			"Delegate a task to the Mistral Vibe coding agent via ACP: it runs with its own tools in a real session that can be continued",
+			"Delegate a task to the Mistral Vibe coding agent: it runs with its own tools in a real session that can be continued via ACP",
 		promptGuidelines: [
 			"Use the vibe tool when the user asks for a second opinion or delegation to Mistral Vibe; pass the full task as the prompt argument.",
 			"When several vibe prompts belong to the same task, reuse the session_id returned by the previous vibe call instead of starting fresh sessions.",
-			"Only set vibe auto_approve when the user asked for unattended execution; otherwise let permission requests reach the user.",
+			"Fresh ACP sessions run with smart-approve by default: safe tool calls run unasked while risky ones still prompt the user. Only use auto-approve (mode: 'auto-approve' or auto_approve: true) when the user asked for unattended execution; pass mode: 'ask' to be asked for everything.",
 		],
 		parameters: VIBE_PARAMS,
 		executionMode: "sequential",
@@ -345,6 +354,7 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 
 		// Determine the target session.
 		let sessionId: string | undefined = params.session_id;
+		let freshSession = false;
 		if (params.new_session) {
 			if (sessionId) throw new Error("Cannot combine new_session with session_id; pick one.");
 			sessionId = undefined;
@@ -358,13 +368,21 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 			} else {
 				sessionId = await createSession(ac, cwd);
 				currentSession = { sessionId, cwd };
+				freshSession = true;
 			}
 		} else if (!currentSession || currentSession.sessionId !== sessionId) {
 			// Continuation of a known session id: adopt it. If the id is not valid for
 			// the running vibe-acp process, session/prompt below surfaces the error.
 			currentSession = { sessionId, cwd };
 		}
-				if (params.auto_approve) await applyAutoApprove(ac, sessionId);
+
+		// Approval mode: fresh sessions default to smart-approve; existing sessions
+		// keep their mode unless it is passed explicitly. `mode` wins over the
+		// auto_approve sugar.
+		const requestedMode = params.mode ?? (params.auto_approve ? "auto-approve" : undefined);
+		if (requestedMode !== undefined || freshSession) {
+			await applyMode(ac, sessionId, requestedMode ?? "smart-approve");
+		}
 
 		if (signal?.aborted) {
 			return {
@@ -503,7 +521,10 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 		if (response.error) throw new Error(`session/load failed: ${response.error.message}`);
 		const sessionId: string = response.result?.sessionId ?? params.session_id;
 		currentSession = { sessionId, cwd };
-		if (params.auto_approve) await applyAutoApprove(ac, sessionId);
+		// Leave the loaded session's mode untouched unless explicitly requested;
+		// `mode` wins over the auto_approve sugar.
+		const requestedMode = params.mode ?? (params.auto_approve ? "auto-approve" : undefined);
+		if (requestedMode !== undefined) await applyMode(ac, sessionId, requestedMode);
 		return {
 			content: [
 				{
