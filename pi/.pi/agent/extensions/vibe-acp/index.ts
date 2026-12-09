@@ -182,7 +182,7 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 				const ui = activeUi;
 				if (!ui?.hasUI) {
 					if (collector) collector.permissionDenied++;
-					return { outcome: "cancelled" } as PermissionDecision;
+					return { outcome: { outcome: "cancelled" } } as PermissionDecision;
 				}
 
 				const title =
@@ -308,8 +308,8 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 			if (collector) collector.permissionDenied++;
 			const reject = request.options.find((o) => o.kind === "reject_once");
 			return reject
-				? ({ outcome: "selected", optionId: reject.optionId } as PermissionDecision)
-				: { outcome: "cancelled" };
+				? ({ outcome: { outcome: "selected", optionId: reject.optionId } } as PermissionDecision)
+				: { outcome: { outcome: "cancelled" } };
 		};
 		if (choice === undefined || choice === "Deny") return deny();
 		const pick = (kind: string, permanent = false) =>
@@ -323,7 +323,7 @@ export default function vibeAcpExtension(pi: ExtensionAPI) {
 		else if (choice === "Always allow") option = pick("allow_always", true) ?? pick("allow_always");
 
 		if (!option) return deny();
-		return { outcome: "selected", optionId: option.optionId };
+		return { outcome: { outcome: "selected", optionId: option.optionId } };
 	}
 
 	async function runPrompt(

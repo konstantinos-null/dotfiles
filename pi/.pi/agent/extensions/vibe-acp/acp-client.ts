@@ -27,8 +27,8 @@ export interface PermissionRequest {
 }
 
 export type PermissionDecision =
-	| { outcome: "selected"; optionId: string }
-	| { outcome: "cancelled" };
+	| { outcome: { outcome: "selected"; optionId: string } }
+	| { outcome: { outcome: "cancelled" } };
 
 export interface SessionUpdate {
 	sessionUpdate: string;
@@ -271,7 +271,7 @@ export class AcpClient {
 			try {
 				const decision = this.callbacks.onPermission
 					? await this.callbacks.onPermission(request)
-					: { outcome: "cancelled" as const };
+					: { outcome: { outcome: "cancelled" } };
 				this.respond(id, decision as unknown as Record<string, unknown>);
 			} catch (error) {
 				this.callbacks.onWarning?.(
